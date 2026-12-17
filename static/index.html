@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishwraith · Explainable phishing detector</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Phish<span>wraith</span></h1>
+  <p>Don't just flag it. Know <em>why</em>.</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="tabs">
+      <button id="tab-url" class="active">URL</button>
+      <button id="tab-email">Email text</button>
+    </div>
+    <input id="url-input" type="text" placeholder="https://paypal-verify.example.tk/login">
+    <textarea id="email-input" rows="7" placeholder="Paste the full email body here..." hidden></textarea>
+    <label class="check"><input type="checkbox" id="age"> Check domain age via WHOIS (slower)</label>
+    <button id="scan-btn" class="primary">Scan</button>
+    <p id="error" class="error" hidden></p>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <div id="verdict" class="verdict"></div>
+    <div class="meter"><div id="meter-fill"></div></div>
+    <p id="conf" class="muted"></p>
+    <h3 id="why-title">Why flagged</h3>
+    <ol id="reasons"></ol>
+  </section>
+
+  <section class="card">
+    <h3>Scan history</h3>
+    <table>
+      <thead><tr><th>Time</th><th>Type</th><th>Target</th><th>Verdict</th><th>Confidence</th></tr></thead>
+      <tbody id="history"></tbody>
+    </table>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
